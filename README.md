@@ -1,72 +1,83 @@
-# Lepszy Alt+Tab
+# Better Alt+Tab
 
-Czytelniejszy przełącznik okien dla Windows 11, napisany w Ruście. Działa w tle i zastępuje systemowe Alt+Tab.
+A clearer window switcher for Windows 11, written in Rust. It runs in the background and replaces the system Alt+Tab:
+your apps sit in a bar at the bottom, and live previews of the selected app's windows appear in a panel above it.
 
-## Uruchomienie
+The app's own interface (tray menu, labels) is currently in Polish only.
 
-Pobierz paczkę z [najnowszego wydania](https://github.com/Adamki333/better-alt-tab/releases/latest), rozpakuj ją w stałe miejsce i otwórz `LepszyAltTab.exe`.
-Program nie jest podpisany cyfrowo, więc Windows może pokazać ostrzeżenie SmartScreen.
- Obok zegara pojawi się ikona dwóch okien, a pod nią menu z ustawieniami.
-Aby program startował sam, zaznacz tam **Uruchamiaj razem z Windows**. Po przeniesieniu pliku zaznacz tę opcję ponownie.
+## Getting started
 
-## Klawisze
+1. Download the zip from the [latest release](https://github.com/Adamki333/better-alt-tab/releases/latest).
+2. Unpack it somewhere permanent and open `LepszyAltTab.exe`.
+3. A two-window icon appears next to the clock. Right-click it for settings.
 
-Przytrzymaj **Alt** i użyj:
+The program is not code-signed, so Windows may show a SmartScreen warning.
 
-| Klawisz | Działanie |
+To start it with Windows, tick **Uruchamiaj razem z Windows** in the tray menu. If you move the file, tick it again.
+
+## Keys
+
+Hold **Alt** and use:
+
+| Key | Action |
 |---|---|
-| Tab / Shift+Tab, ← → | następny / poprzedni program |
-| ` (nad Tab), ↑ ↓ | następne / poprzednie okno wybranego programu |
-| litery | wyszukiwanie po tytule i nazwie programu, bez polskich znaków |
-| 1–9 | przejście od razu do programu o tym numerze |
-| Delete | zamknięcie zaznaczonego okna |
-| Esc | anulowanie |
+| Tab / Shift+Tab, ← → | next / previous app |
+| `` ` `` (above Tab), ↑ ↓ | next / previous window of the selected app |
+| letters | search by window title and app name; Polish accents are optional |
+| 1–9 | jump straight to the app with that number |
+| Delete | close the selected window |
+| Esc | cancel |
 
-Puszczenie Alt przełącza na zaznaczone okno. Szybkie Alt+Tab wraca do poprzedniego programu,
-a szybkie Alt+` do poprzedniego okna tego samego programu.
-Myszą: kliknięcie wybiera, środkowy przycisk lub ✕ zamyka okno.
+Releasing Alt switches to the selected window. A quick Alt+Tab returns to the previous app without showing the list,
+and a quick Alt+`` ` `` returns to the previous window of the same app.
+With the mouse: click to select, middle-click or ✕ to close a window.
 
-## Wygląd i rustyfiles
+## Appearance and rustyfiles
 
-Oba panele są ze szkła HyperGlass, tego samego co dok [rustyfiles](https://github.com/gelenmedya/rustyfiles)
-(kopia biblioteki `rf-glass`, licencja MIT, w `vendor/rf-glass`). Gdy szkło nie może działać, pojawia się zwykłe ciemne lub jasne tło.
+Both panels are drawn with HyperGlass, the same glass as the dock in [rustyfiles](https://github.com/gelenmedya/rustyfiles)
+(a copy of its `rf-glass` library, in `vendor/rf-glass`). If the glass cannot run, a plain dark or light background is used.
 
-Jeśli rustyfiles jest na komputerze, przełącznik przejmuje też jego motyw, kolory, czcionkę, wielkość tekstu
-i ustawienia szkła z pliku `%LOCALAPPDATA%\rustyfiles-addons\look.json`. Zmiany widać przy następnym Alt+Tab.
-Przy materiale „Solid” panele są bez szkła. Bez rustyfiles obowiązuje motyw i kolor akcentu Windows.
-W rustyfiles zostaw wyłączony jego własny przełącznik Alt+Tab (`shell_own_switcher`), bo oba reagują na te same klawisze.
+If rustyfiles is installed, the switcher also follows its theme, colours, font, text size and glass settings, read from
+`%LOCALAPPDATA%\rustyfiles-addons\look.json`. Changes show up the next time you press Alt+Tab. With the "Solid" material
+the panels have no glass. Without rustyfiles, the Windows theme and accent colour are used.
 
-## Ograniczenia
+Keep rustyfiles' own Alt+Tab switcher (`shell_own_switcher`) turned off, because both react to the same keys.
 
-- Gdy aktywny jest program uruchomiony jako administrator, Windows nie przekazuje nam klawiszy i działa wtedy zwykłe Alt+Tab.
-- Lista obejmuje tylko okna z bieżącego pulpitu wirtualnego.
-- Okna zminimalizowane mają zamiast podglądu dużą ikonę.
+## Limitations
 
-## Usunięcie
+- While a program running as administrator is in front, Windows does not pass keys to the switcher, so the regular Alt+Tab appears.
+- Only windows on the current virtual desktop are listed.
+- Minimized windows show a large icon instead of a preview.
+- The light theme and monitors with different scaling have not been tested in practice yet.
 
-Odznacz autostart, wybierz **Zakończ** i usuń folder. Ustawienia są w rejestrze: `HKCU\Software\LepszyAltTab`.
+## Uninstalling
 
-## Budowanie
+Untick the startup option, choose **Zakończ** (Quit) in the tray menu and delete the folder.
+Settings are stored in the registry under `HKCU\Software\LepszyAltTab`.
 
-Potrzebny jest Rust w wersji `x86_64-pc-windows-gnu`. Visual Studio ani MinGW nie są wymagane.
-Buduj zawsze przez `build.ps1`: samo `cargo build` użyje linkera, z którym program się nie uruchamia (opis w `tools/dlltool.rs`).
+## Building
+
+You need the `x86_64-pc-windows-gnu` version of Rust. Neither Visual Studio nor MinGW is required.
 
 ```powershell
 ./build.ps1 -Test
 ```
 
-| Plik | Zawartość |
+Always build with `build.ps1`. Plain `cargo build` uses a linker that produces a program that crashes on start
+(explained in `tools/dlltool.rs`).
+
+| File | Contents |
 |---|---|
-| `src/hook.rs` | przechwytywanie klawiatury |
-| `src/winlist.rs` | lista okien, kolejność, nazwy, wyszukiwanie |
-| `src/app.rs` | przebieg przełączania |
-| `src/layout.rs` | rozmiary i położenie elementów |
-| `src/render.rs` | rysowanie |
-| `src/icons.rs` | wczytywanie ikon w tle |
-| `vendor/rf-glass` | szkło z rustyfiles |
-| `src/tray.rs`, `src/settings.rs` | menu, ustawienia, wygląd (także z rustyfiles) |
+| `src/hook.rs` | keyboard hook |
+| `src/winlist.rs` | window list, order, names, search |
+| `src/app.rs` | switching logic |
+| `src/layout.rs` | size and position of everything on screen |
+| `src/render.rs` | drawing |
+| `src/icons.rs` | loading icons in the background |
+| `src/tray.rs`, `src/settings.rs` | menu, settings, appearance (including rustyfiles) |
+| `vendor/rf-glass` | the glass from rustyfiles |
 
-## Licencja
+## License
 
-MIT, Copyright (c) 2026 Adam Kluczyński. Treść w pliku `LICENSE`.
-Szkło w `vendor/rf-glass` pochodzi z rustyfiles i ma własną licencję MIT (Özer Güzel).
+MIT, Copyright (c) 2026 Adam Kluczyński. See `LICENSE`.
+The glass in `vendor/rf-glass` comes from rustyfiles and has its own MIT license (Özer Güzel).
