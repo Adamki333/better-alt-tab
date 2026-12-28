@@ -4,7 +4,9 @@ Czytelniejszy przełącznik okien dla Windows 11, napisany w Ruście. Działa w 
 
 ## Uruchomienie
 
-Otwórz `LepszyAltTab.exe`. Obok zegara pojawi się ikona dwóch okien, a pod nią menu z ustawieniami.
+Pobierz paczkę z [najnowszego wydania](https://github.com/Adamki333/better-alt-tab/releases/latest), rozpakuj ją w stałe miejsce i otwórz `LepszyAltTab.exe`.
+Program nie jest podpisany cyfrowo, więc Windows może pokazać ostrzeżenie SmartScreen.
+ Obok zegara pojawi się ikona dwóch okien, a pod nią menu z ustawieniami.
 Aby program startował sam, zaznacz tam **Uruchamiaj razem z Windows**. Po przeniesieniu pliku zaznacz tę opcję ponownie.
 
 ## Klawisze

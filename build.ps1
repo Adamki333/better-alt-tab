@@ -18,7 +18,12 @@ if (-not $ld -or $ld.LastWriteTime -lt (Get-Item tools\dlltool.rs).LastWriteTime
     (Get-Item "$tools\ld.exe").LastWriteTime = Get-Date
 }
 $env:PATH = "$tools;$env:PATH"
-$env:CARGO_ENCODED_RUSTFLAGS = "-Clink-arg=-B$tools"
+# Kompilator zapisuje w programie ścieżki plików źródłowych. Skracamy je, żeby nie zdradzały nazwy konta.
+$env:CARGO_ENCODED_RUSTFLAGS = @(
+    "-Clink-arg=-B$tools"
+    "--remap-path-prefix=$env:USERPROFILE=~"
+    "--remap-path-prefix=$PSScriptRoot=."
+) -join [char]0x1f
 
 if ($Test) {
     cargo test
